@@ -1,0 +1,69 @@
+1. Package and Purpose:
+django- The core web framework.
+django-ckeditor - The rich text editor for your blog posts.
+pillow - Required by Django to handle image uploads (`ImageField`).
+gunicorn(Optional) - The production-ready server used when deploying to the web.
+sqlparse - A dependency for Django's database management.
+
+2. file structure:
+blogsite/
+```Version
+asgiref==3.8.1
+Django==6.0.1
+django-ckeditor==6.7.1
+django-js-asset==2.2.0
+Pillow==10.3.0
+sqlparse==0.5.0
+```
+
+3. Project structure:
+blogsite/
+│
+├── blogsite/                 # Main project config
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── blog/                     # Main app
+│   ├── migrations/
+│   │   └── __init__.py
+│   │
+│   ├── templates/
+│   │   └── blog/
+│   │       ├── base.html
+│   │       ├── list.html
+│   │       ├── detail.html
+│   │       ├── form.html
+│   │       └── confirm_delete.html
+│   │
+│   ├── static/
+│   │   └── blog/
+│   │       ├── css/
+│   │       │   └── style.css
+│   │       ├── js/
+│   │       │   └── script.js
+│   │       └── images/
+│   │
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   ├── views.py
+│   └── signals.py        # (optional: for advanced features)
+│
+├── templates/              # Global templates (auth etc.)
+│   └── registration/
+│       ├── login.html
+│       └── logout.html
+│
+├── static/                 # Global static files
+│
+├── media/                  # Uploaded files (if you add images later)
+│
+├── db.sqlite3
+├── manage.py
+└── requirements.txt
